@@ -5,16 +5,20 @@ import urllib.error
 import urllib.parse
 
 # 1. .env ফাইল থেকে নিরাপদভাবে API Key ও Bot Token পড়া
-config = {}
-with open(".env", "r", encoding="utf-8-sig") as f:
-    for line in f:
-        line = line.strip()
-        if "=" in line and not line.startswith("#"):
-            k, v = line.split("=", 1)
-            config[k.strip()] = v.strip().strip('"').strip("'")
+import os
 
-GROQ_API_KEY = config.get("GROQ_API_KEY")
-TELEGRAM_TOKEN = config.get("TELEGRAM_BOT_TOKEN")
+config = {}
+if os.path.exists(".env"):
+    with open(".env", "r", encoding="utf-8-sig") as f:
+        for line in f:
+            line = line.strip()
+            if "=" in line and not line.startswith("#"):
+                k, v = line.split("=", 1)
+                config[k.strip()] = v.strip().strip('"').strip("'")
+
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY") or config.get("GROQ_API_KEY")
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or config.get("TELEGRAM_BOT_TOKEN")
+
 
 if not GROQ_API_KEY:
     print("ERROR: GROQ_API_KEY not found in .env")
