@@ -1,2 +1,6 @@
 .env
 __pycache__/
+*.db
+*.mp4
+*.mp3
+my_notes.txt
