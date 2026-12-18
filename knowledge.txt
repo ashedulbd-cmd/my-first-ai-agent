@@ -1,0 +1,7 @@
+Ashedul lives in Busan, South Korea and is learning AI Agent Development with a $0 initial budget.
+
+Study Abroad Korea Demo: Kyungsung University is located in Busan. International students should check official tuition, scholarships, and language requirements before applying.
+
+Korean Tutor Tip: "얼마예요?" (eol-ma-ye-yo / অল-মা-ইয়েও?) means "How much is it?" and is used when shopping in Korea.
+
+Business Policy: All AI chatbot projects use the client's own API key so the developer never pays ongoing monthly API bills.
